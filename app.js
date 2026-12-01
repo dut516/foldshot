@@ -35,6 +35,7 @@ $('#activate').addEventListener('click', async () => {
     await License.activate($('#licenseKey').value);
     state.pro = true;
     applyPro();
+    if (window.foldshotTrack) window.foldshotTrack('pro-activated');
   } catch (e) {
     $('#licStatus').textContent = License.MESSAGES[e.message] || License.MESSAGES.server;
   }

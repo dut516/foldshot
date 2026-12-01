@@ -97,8 +97,17 @@
   </section>
 </main>
 
-<footer class="wrap small foot">Made by Takpany Tools · Runs locally in your browser · <a href="https://github.com/dut516/foldshot" rel="noopener">GitHub</a><br>Privacy: your screenshots never leave your browser. When you activate Pro, only the license key is checked with <a href="https://polar.sh" rel="noopener">Polar</a>, our payment provider and merchant of record. No cookies, no tracking.</footer>
+<footer class="wrap small foot">Made by Takpany Tools · Runs locally in your browser · <a href="https://github.com/dut516/foldshot" rel="noopener">GitHub</a><br>Privacy: your screenshots never leave your browser. When you activate Pro, only the license key is checked with <a href="https://polar.sh" rel="noopener">Polar</a>, our payment provider and merchant of record. No cookies; anonymous visit and download counts via <a href="https://www.goatcounter.com" rel="noopener">GoatCounter</a>.</footer>
 
+<script>
+// Cookie-free counts (GoatCounter): page views, ZIP downloads, Buy clicks, Pro activations. No personal data.
+window.foldshotTrack = function (name, n) {
+  if (!window.goatcounter || !window.goatcounter.count) return;
+  window.goatcounter.count({ path: 'event-' + name + (name === 'download' ? '-' + (n > 20 ? '20plus' : n) : ''), title: name, event: true });
+};
+document.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('#buy')) window.foldshotTrack('buy-click'); });
+</script>
+<script data-goatcounter="https://sukyo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script type="module" src="app.js"></script>
 </body>
