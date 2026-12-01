@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Foldshot — foldable store screenshots for App Store and Google Play</title>
+<meta name="description" content="Make the new foldable screenshots in one go: iPhone Duo (inner 2007×2853, outer 1398×2034) and Google Play foldables (1:1, 4:3, 10:16). Required from April 2027. Runs in your browser; nothing is uploaded.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand"><span class="logo" aria-hidden="true"></span>Foldshot</div>
+    <nav class="small"><a href="#pro">Pro</a> · <a href="#how">How it works</a></nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <h1>Foldable store screenshots for both stores, in one go</h1>
+    <p class="lead">From <strong>April 2027</strong> Apple requires iPhone Duo screenshots for apps built with the iOS 27.1 SDK, and Google Play requires foldable screenshots for new apps and updates. Drop your existing screenshots in and download every required size as one ZIP.</p>
+    <ul class="facts">
+      <li><b>iPhone Duo</b> inner 2007×2853 · outer 1398×2034 (and landscape)</li>
+      <li><b>Play foldables</b> 1:1 inner · 4:3 inner · 10:16 outer, 3–8 images</li>
+      <li><b>Private</b> everything runs in your browser — no upload, no account</li>
+    </ul>
+  </section>
+
+  <section class="card" id="tool">
+    <h2><span class="step">1</span> Add screenshots</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="files" accept="image/png,image/jpeg,image/webp" multiple hidden>
+      <span>Drop PNG/JPG here or <u>choose files</u></span>
+      <small>Phone or tablet captures work. Real foldable captures with the right shape are used as they are (cropped to exact size).</small>
+    </label>
+    <ol id="shots" class="shots"></ol>
+
+    <h2><span class="step">2</span> Choose the sizes</h2>
+    <div class="presets" id="presets">
+      <button data-preset="both-apps" class="on">Both stores (apps)</button>
+      <button data-preset="apple">App Store only</button>
+      <button data-preset="play-apps">Google Play (apps)</button>
+      <button data-preset="play-games">Google Play (games)</button>
+      <button data-preset="full-set">Full listing, both stores <span class="tag">Pro</span></button>
+    </div>
+    <div id="targets" class="targets"></div>
+
+    <h2><span class="step">3</span> Style</h2>
+    <div class="style">
+      <label>Layout
+        <select id="mode">
+          <option value="auto">Auto (crop if shape matches, else frame)</option>
+          <option value="frame">Always frame on background</option>
+          <option value="fill">Always crop to fill</option>
+        </select>
+      </label>
+      <label>Background <span class="pair"><input type="color" id="bg1" value="#1f2a44"><input type="color" id="bg2" value="#3b5bdb"></span></label>
+      <label>Caption color <input type="color" id="captionColor" value="#ffffff"></label>
+      <label>Caption size <input type="range" id="fontScale" min="0.6" max="1.6" step="0.1" value="1"></label>
+      <label class="check"><input type="checkbox" id="bezel" checked> Device bezel</label>
+      <label>Caption languages <span class="tag">Pro</span>
+        <input type="text" id="langs" placeholder="e.g. en, ko, ja" disabled></label>
+      <div class="brand-btns"><button id="saveBrand" type="button">Save style <span class="tag">Pro</span></button><button id="loadBrand" type="button">Load style</button></div>
+    </div>
+
+    <h2><span class="step">4</span> Check and download</h2>
+    <ul id="checks" class="checks"></ul>
+    <div class="actions">
+      <button id="download" class="primary" disabled>Download ZIP</button>
+      <span id="status" class="small"></span>
+    </div>
+    <div id="preview" class="preview"></div>
+  </section>
+
+  <section class="card" id="pro">
+    <h2>Free and Pro</h2>
+    <div class="plans">
+      <div class="plan"><h3>Free</h3><p class="price">$0</p>
+        <ul><li>All foldable sizes: iPhone Duo inner/outer, Play 1:1, 4:3, 10:16 (games too)</li><li>Up to 2 screenshots per run — enough to meet both stores' foldable minimums</li><li>Captions, backgrounds, bezel, ZIP download</li></ul></div>
+      <div class="plan pro"><h3>Pro</h3><p class="price">$12 <small>one-time</small></p>
+        <ul><li>Unlimited screenshots per run</li><li><b>Full listing in one ZIP</b>: iPhone 6.3" &amp; 6.9", iPad 13", Play phone and tablet — next to the foldable sizes</li><li><b>Captions in several languages</b>, one folder per language</li><li>Save and reuse your brand style</li><li>Use it on up to 3 browsers</li></ul>
+        <a id="buy" class="buy" href="#" rel="noopener">Buy Pro — $12</a>
+        <div class="keybox"><input type="text" id="licenseKey" placeholder="Paste your license key"><button id="activate" type="button">Activate</button></div>
+        <p id="licStatus" class="small"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="how">
+    <h2>How it works</h2>
+    <ol class="how">
+      <li>Each screenshot is placed on every size you pick. If its shape already matches (for example a capture from the Android Emulator's foldable profile), it is cropped to the exact pixels. Otherwise it is framed on your background with an optional caption, so there are no black bars and nothing is stretched.</li>
+      <li>Output is JPEG with no alpha channel (App Store Connect rejects transparency) and under 8 MB per image (Google Play limit).</li>
+      <li>The checklist shows what each store still needs: Apple wants an inner- and an outer-display screenshot; Google Play wants 3–8 foldable images including 1:1, 4:3 and 10:16 for apps.</li>
+    </ol>
+    <p class="small">Specs checked on <span id="checked"></span> against <a href="https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications" rel="noopener">Apple's screenshot specifications</a> and <a href="https://support.google.com/googleplay/android-developer/answer/9866151" rel="noopener">Play Console Help</a>. Always review the final images against the store guidelines. Foldshot is not affiliated with Apple or Google.</p>
+  </section>
+</main>
+
+<footer class="wrap small foot">Made by Takpany Tools · Runs locally in your browser · <a href="https://github.com/dut516/foldshot" rel="noopener">GitHub</a><br>Privacy: your screenshots never leave your browser. When you activate Pro, only the license key is checked with <a href="https://polar.sh" rel="noopener">Polar</a>, our payment provider and merchant of record. No cookies, no tracking.</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
