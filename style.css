@@ -78,3 +78,11 @@ input[type=color] { width: 44px; height: 32px; border: 1px solid var(--line); bo
 .cap-lang { display: grid; gap: 4px; }
 .cap-lang span { font-size: 12px; color: var(--muted); }
 .notice { font-size: 14px; background: rgba(245, 159, 0, 0.12); border: 1px solid rgba(245, 159, 0, 0.4); border-radius: 10px; padding: 8px 12px; margin-top: 10px; }
+
+.guide .card ul, .guide .card ol { padding-left: 20px; }
+.guide h3 { font-size: 16px; margin: 16px 0 4px; }
+.guide .card p { margin: 8px 0; }
+.spec { width: 100%; border-collapse: collapse; font-size: 15px; margin: 4px 0 12px; }
+.spec th, .spec td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
+.spec th { color: var(--muted); font-weight: 600; font-size: 13px; }
+@media (max-width: 560px) { .spec { font-size: 13px; } .spec th, .spec td { padding: 6px 4px; } }

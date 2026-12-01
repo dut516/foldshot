@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dut516.github.io/foldshot/sitemap.xml

@@ -20,7 +20,8 @@ export const TARGETS = [
   { id: 'apple-iphone-large',  store: 'apple', pro: true, group: 'Standard', label: 'iPhone 6.9"',             w: 1320, h: 2868 },
   { id: 'apple-ipad-13',       store: 'apple', pro: true, group: 'Standard', label: 'iPad 13" (if on iPad)',   w: 2064, h: 2752 },
   { id: 'play-phone',          store: 'play-std', pro: true, group: 'Standard', label: 'Phone 9:16 (2–8 required)', w: 1080, h: 1920 },
-  { id: 'play-tablet',         store: 'play-std', pro: true, group: 'Standard', label: 'Tablet 16:9 landscape (4+ suggested, no caption)', w: 2560, h: 1440, noCaption: true },
+  { id: 'play-phone-landscape', store: 'play-std', pro: true, group: 'Standard', label: 'Phone 16:9 landscape (optional)', w: 1920, h: 1080 },
+  { id: 'play-tablet',        store: 'play-std', pro: true, group: 'Standard', label: 'Tablet 16:9 landscape (4+ suggested, no caption)', w: 2560, h: 1440, noCaption: true },
 ];
 
 export const FREE_MAX_SHOTS = 2;
@@ -70,7 +71,7 @@ export function checklist(outputs) {
     const hint = play > RULES.play.maxCount ? ' — remove a screenshot or untick a Play size' : play < RULES.play.minCount ? ' — add another screenshot or Play size' : '';
     items.push({ ok: okCount, text: `Play: 3–8 foldable screenshots in total (now ${play})${hint}` });
   }
-  const phone = by('play-phone');
+  const phone = by('play-phone') + by('play-phone-landscape');
   if (phone) items.push({ ok: phone >= 2 && phone <= 8, text: `Play phone: 2–8 screenshots (now ${phone})` });
   const tab = by('play-tablet');
   if (tab) items.push({ ok: tab >= 4, text: `Play tablet: 4 or more recommended for large screens (now ${tab})` });

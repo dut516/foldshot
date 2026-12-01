@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>iPhone Duo screenshot size for the App Store (2027) — inner and outer display</title>
+<meta name="description" content="iPhone Duo App Store screenshot sizes: inner display 2007×2853 (landscape 2853×2007) and outer display 1398×2034 (landscape 2034×1398). Required from April 2027 for apps built with the iOS 27.1 SDK.">
+<link rel="canonical" href="https://dut516.github.io/foldshot/iphone-duo-screenshot-size.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="./" style="color:inherit;text-decoration:none"><span class="logo" aria-hidden="true"></span>Foldshot</a>
+    <nav class="small"><a href="./">Make screenshots</a> · <a href="google-play-foldable-screenshots.html">Play foldables</a></nav>
+  </div>
+</header>
+
+<main class="wrap guide">
+  <section class="hero">
+    <h1>iPhone Duo screenshot sizes for the App Store</h1>
+    <p class="lead">From <strong>April 2027</strong>, apps built with the iOS 27.1 SDK or later need iPhone Duo screenshots in App Store Connect: at least one for the <strong>inner (unfolded) display</strong> and one for the <strong>outer (folded) display</strong>.</p>
+  </section>
+
+  <section class="card">
+    <h2>The four sizes</h2>
+    <table class="spec">
+      <thead><tr><th>Display</th><th>Portrait</th><th>Landscape</th><th>Shape</th></tr></thead>
+      <tbody>
+        <tr><td>Inner (unfolded)</td><td>2007 × 2853 px</td><td>2853 × 2007 px</td><td>about 7 : 10</td></tr>
+        <tr><td>Outer (folded)</td><td>1398 × 2034 px</td><td>2034 × 1398 px</td><td>about 7 : 10</td></tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>JPEG or PNG, RGB, <strong>no transparency</strong>. App Store Connect rejects images with an alpha channel.</li>
+      <li>Up to 10 screenshots per display size, like other iPhone sizes.</li>
+    </ul>
+  </section>
+
+  <section class="card">
+    <h2>Why your 6.9″ screenshots don't just fit</h2>
+    <p>Current iPhone marketing screenshots are tall: 6.9″ is 1320 × 2868, a shape of about 1 : 2.2. Both Duo displays are much wider, about 7 : 10. If you crop a 6.9″ screenshot to the Duo shape, you lose roughly a third of it — usually the top headline or the bottom of the app.</p>
+    <p>The alternatives are to capture new screens in the Duo simulator (Xcode, Mac only) and design new marketing images around them, or to <strong>re-lay out</strong> the screenshots you already have: place the full screenshot on a background sized to the Duo shape, with your caption above it. That is what <a href="./">Foldshot</a> does, in your browser, with nothing uploaded.</p>
+  </section>
+
+  <section class="card">
+    <h2>Make them in one go</h2>
+    <ol class="how">
+      <li>Open <a href="./">Foldshot</a> and drop in your existing phone screenshots (PNG or JPG).</li>
+      <li>Pick <em>App Store only</em>, or <em>Both stores</em> to get the Google Play foldable set (1:1, 4:3, 10:16) in the same ZIP.</li>
+      <li>Add a caption and background, check the list, download. Every file is the exact pixel size, JPEG with no alpha.</li>
+    </ol>
+    <p><a class="buy" href="./">Open Foldshot — free</a></p>
+  </section>
+
+  <section class="card">
+    <h2>Questions</h2>
+    <h3>Do I need Duo screenshots if I don't build with iOS 27.1?</h3>
+    <p>Apple ties the requirement to apps built with the iOS 27.1 SDK or later, starting April 2027. Once you update your build tools, you'll need them for your next submission.</p>
+    <h3>Is there a separate app preview video size for Duo?</h3>
+    <p>As of December 2026, Apple's app preview specification page lists no separate Duo size. Check the page below before you record.</p>
+    <h3>Can I use the same image for inner and outer?</h3>
+    <p>The two sizes have similar shapes, so a re-laid-out screenshot works for both. Apple expects one screenshot that shows the inner display and one that shows the outer display.</p>
+  </section>
+
+  <p class="small">Checked on 2026-12-01 against <a href="https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications" rel="noopener">Apple's screenshot specifications</a>. Always confirm against Apple's current page. Foldshot is not affiliated with Apple.</p>
+</main>
+
+<footer class="wrap small foot">Foldshot by Takpany Tools · <a href="./">Make foldable screenshots</a> · <a href="google-play-foldable-screenshots.html">Google Play foldable screenshot requirements</a></footer>
+<script data-goatcounter="https://sukyo.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
